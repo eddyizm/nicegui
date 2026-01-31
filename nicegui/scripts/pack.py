@@ -49,6 +49,7 @@ def main() -> None:
     parser.add_argument('--icon', type=str, help='Path to an icon file.')
     parser.add_argument('--osx-bundle-identifier', type=str, help='Mac OS .app bundle identifier.')
     parser.add_argument('--dry-run', action='store_true', help='Dry run.', default=False)
+    parser.add_argument('--version-file FILE', type=str, help='Add a version resource from FILE to the exe. (Windows only)')
     parser.add_argument('--clean', action='store_true', default=False, help=(
         'Clean PyInstaller cache (in ./build folder) and remove temporary files before building.'
     ))
@@ -70,6 +71,8 @@ def main() -> None:
         command.append('--onefile')
     if args.onedir:
         command.append('--onedir')
+    if args.version_file:
+        command.append('--version-file')
     for data in args.add_data:
         command.extend(['--add-data', data])
     if args.icon:
